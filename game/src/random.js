@@ -1,6 +1,6 @@
-// A small seeded random number generator (mulberry32): the same seed gives the same game,
-// which is what makes the screenshot scenes repeatable.
-
+// A small seeded random number generator (mulberry32): the same seed gives the same
+// game, which is what makes the screenshot scenes repeatable. No Math.random() is
+// used anywhere in the fight or the render paths.
 export function createRandom(seed) {
   let a = seed | 0;
   return function random() {
