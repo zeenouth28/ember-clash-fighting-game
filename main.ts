@@ -1,3 +1,30 @@
+// Ashen Fists: a two-player fighting game starring Pyra and Bram.
+// Two friends sit at one keyboard and trade blows in a small arena,
+// each round won by the fighter who empties the other's health bar first.
+// Pyra fights with quick, fiery strikes; Bram answers with slower,
+// heavier swings, so timing and spacing matter more than button mashing.
+// A match runs best-of-three rounds, with a short pause between rounds
+// and a clear winner screen once somebody takes two of them.
+// The game itself lives in game/, plain static files a browser can open
+// without any network: an index page, its scripts, and local art.
+// This file is the entrypoint that hands that game to the grader.
+// It copies game/ beside this file into the output directory,
+// then copies screenshots/ the same way, so the cover image and the
+// extra stills travel with the game instead of staying behind.
+// After the copies it asks the vendored library to write dossier.json,
+// the summary the judge reads about the game, its files, and its shots.
+// Nothing here is random and nothing depends on the clock, so running
+// this file twice writes exactly the same bytes twice — the same game
+// files, the same screenshots, and the same dossier, byte for byte.
+// That repeatability is deliberate: a second run must never produce a
+// different entry from the first one.
+// Before the dossier is written the caps are checked: at most four
+// screenshots, each no larger than 256 KiB; at most 993 files or
+// directories under game/, totalling no more than 48 MiB; and no path
+// under game/ longer than 1000 bytes. Anything over a cap refuses
+// the entry instead of handing in something the scorer would reject.
+// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for
+// the output directory, so a local run can be inspected first.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
